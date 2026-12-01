@@ -19,6 +19,13 @@ import {
   ArrowUp,
   Star
 } from 'lucide-react';
+import {
+  getSeasonalRootClass,
+  getSeasonalCardClass,
+  SeasonalBackgroundEffects,
+  SeasonalLogoDecoration,
+  SeasonalCardAccent,
+} from './themes/SeasonalThemeLayer';
 
 const LINKS = {
   logo: '/logo.jpg',
@@ -177,8 +184,12 @@ export default function App() {
     currentUrl
   )}`;
 
+  const seasonalRootClass = getSeasonalRootClass();
+
   return (
-    <div className="relative min-h-[100dvh] w-full bg-[#090a0d] text-[#f4f4f6] flex flex-col items-center justify-between overflow-x-hidden selection:bg-amber-500 selection:text-black pt-[max(env(safe-area-inset-top),0.5rem)] pb-[max(env(safe-area-inset-bottom),1rem)]">
+    <div
+      className={`relative min-h-[100dvh] w-full bg-[#090a0d] text-[#f4f4f6] flex flex-col items-center justify-between overflow-x-hidden selection:bg-amber-500 selection:text-black pt-[max(env(safe-area-inset-top),0.5rem)] pb-[max(env(safe-area-inset-bottom),1rem)] ${seasonalRootClass}`.trim()}
+    >
       {/* Background Ambient Glows - Static and GPU optimized */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[460px] h-[460px] bg-gradient-to-b from-amber-500/20 via-orange-600/10 to-transparent blur-[100px] rounded-full pointer-events-none" />
@@ -192,6 +203,9 @@ export default function App() {
           }}
         />
       </div>
+
+      {/* Camada modular de efeitos sazonais (desativada automaticamente quando CHRISTMAS_THEME_ENABLED = false) */}
+      <SeasonalBackgroundEffects />
 
       {/* Top Action Bar (Live Status & Horários no 99Food + Quick actions) */}
       <header className="relative z-10 w-full max-w-[480px] px-3.5 sm:px-5 pt-2 sm:pt-3 pb-2 flex items-start justify-between gap-2 sm:gap-2.5 animate-fade-in">
@@ -375,6 +389,7 @@ export default function App() {
             <div className="absolute inset-0 -m-2.5 bg-gradient-to-tr from-amber-500/35 via-orange-500/25 to-amber-600/30 rounded-full blur-xl pointer-events-none" />
             
             <div className="relative p-1 rounded-full bg-gradient-to-b from-amber-400/50 via-orange-500/30 to-amber-500/20 shadow-2xl backdrop-blur-md">
+              <SeasonalLogoDecoration />
               <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-[#14161d] border-2 border-amber-400/60 shadow-inner">
                 <img
                   src={LINKS.logo}
@@ -415,12 +430,12 @@ export default function App() {
 
           {/* Quality Badges / Highlights */}
           <div className="grid grid-cols-3 gap-1.5 sm:gap-2 w-full mb-4">
-            <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-[#12141a]/80 border border-white/5 backdrop-blur-sm shadow-sm transition-transform hover:scale-105">
+            <div className={`flex flex-col items-center justify-center p-2 rounded-xl bg-[#12141a]/80 border border-white/5 backdrop-blur-sm shadow-sm transition-transform hover:scale-105 ${getSeasonalCardClass('highlight')}`.trim()}>
               <span className="text-base sm:text-lg mb-0.5">🍔</span>
               <span className="text-[11px] font-bold text-zinc-200">Burgers</span>
               <span className="text-[9px] text-zinc-500 font-medium">Suculentos</span>
             </div>
-            <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-[#12141a]/80 border border-white/5 backdrop-blur-sm shadow-sm transition-transform hover:scale-105">
+            <div className={`flex flex-col items-center justify-center p-2 rounded-xl bg-[#12141a]/80 border border-white/5 backdrop-blur-sm shadow-sm transition-transform hover:scale-105 ${getSeasonalCardClass('highlight')}`.trim()}>
               <span className="text-base sm:text-lg mb-0.5">🍕</span>
               <span className="text-[11px] font-bold text-zinc-200">Pizzas</span>
               <span className="text-[9px] text-zinc-500 font-medium">No Capricho</span>
@@ -452,9 +467,9 @@ export default function App() {
               onClick={triggerHaptic}
               className={`relative group overflow-hidden block w-full rounded-2xl p-[2px] transition-all duration-200 cursor-pointer ${
                 storeStatus.isOpen
-                  ? 'shadow-[0_0_30px_rgba(245,158,11,0.24)] hover:shadow-[0_0_40px_rgba(245,158,11,0.4)]'
+                  ? `shadow-[0_0_30px_rgba(245,158,11,0.24)] hover:shadow-[0_0_40px_rgba(245,158,11,0.4)] ${getSeasonalCardClass('99food')}`
                   : 'shadow-[0_0_25px_rgba(244,63,94,0.18)] hover:shadow-[0_0_35px_rgba(244,63,94,0.3)]'
-              }`}
+              }`.trim()}
             >
               {/* Outer Vibrant Border Gradient */}
               <div
@@ -476,6 +491,7 @@ export default function App() {
                     : 'bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#881337]'
                 }`}
               >
+                <SeasonalCardAccent slot="99food" />
                 <div className="flex items-center gap-3 sm:gap-3.5">
                   <div className="w-12 h-12 rounded-xl bg-black/25 flex items-center justify-center shrink-0 border border-white/20 shadow-inner group-hover:scale-105 transition-transform">
                     <span className="text-2xl leading-none select-none">🍔</span>
@@ -519,8 +535,9 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={triggerHaptic}
-              className="group block w-full rounded-2xl bg-[#13151c] hover:bg-[#1a1c25] border border-white/10 hover:border-pink-500/40 p-4 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-pink-500/15 cursor-pointer"
+              className={`relative overflow-hidden group block w-full rounded-2xl bg-[#13151c] hover:bg-[#1a1c25] border border-white/10 hover:border-pink-500/40 p-4 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-pink-500/15 cursor-pointer ${getSeasonalCardClass('instagram')}`.trim()}
             >
+              <SeasonalCardAccent slot="instagram" />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3.5">
                   <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
@@ -550,8 +567,9 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={triggerHaptic}
-              className="group block w-full rounded-2xl bg-[#13151c] hover:bg-[#1a1c25] border border-white/10 hover:border-amber-400/40 p-4 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-amber-500/15 cursor-pointer"
+              className={`relative overflow-hidden group block w-full rounded-2xl bg-[#13151c] hover:bg-[#1a1c25] border border-white/10 hover:border-amber-400/40 p-4 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-amber-500/15 cursor-pointer ${getSeasonalCardClass('maps')}`.trim()}
             >
+              <SeasonalCardAccent slot="maps" />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3.5">
                   <div className="w-11 h-11 rounded-xl bg-[#1f222c] group-hover:bg-[#282c38] border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-all">
@@ -581,8 +599,9 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={triggerHaptic}
-              className="group block w-full rounded-2xl bg-[#13151c] hover:bg-[#1a1c25] border border-white/10 hover:border-amber-400/40 p-4 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-amber-500/15 cursor-pointer"
+              className={`relative overflow-hidden group block w-full rounded-2xl bg-[#13151c] hover:bg-[#1a1c25] border border-white/10 hover:border-amber-400/40 p-4 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-amber-500/15 cursor-pointer ${getSeasonalCardClass('review')}`.trim()}
             >
+              <SeasonalCardAccent slot="review" />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3.5">
                   <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500/20 to-yellow-500/20 group-hover:from-amber-500/30 group-hover:to-yellow-500/30 border border-amber-400/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-all">
@@ -608,9 +627,10 @@ export default function App() {
         </div>
 
         {/* SEÇÃO LOCALIZAÇÃO */}
-        <section className="w-full rounded-2xl bg-[#111319]/95 border border-white/10 p-5 mb-7 shadow-xl backdrop-blur-md relative overflow-hidden">
+        <section className={`w-full rounded-2xl bg-[#111319]/95 border border-white/10 p-5 mb-7 shadow-xl backdrop-blur-md relative overflow-hidden ${getSeasonalCardClass('location')}`.trim()}>
           {/* Top subtle gradient line */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600" />
+          <SeasonalCardAccent slot="location" />
 
           <div className="flex flex-col items-center text-center">
             {/* Header label */}
@@ -657,7 +677,9 @@ export default function App() {
 
       {/* RODAPÉ */}
       <footer className="relative z-10 w-full max-w-[480px] px-6 pb-8 pt-1 flex flex-col items-center text-center">
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-5" />
+        <div className="relative w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-5">
+          <SeasonalCardAccent slot="footer" />
+        </div>
 
         <div className="font-display text-sm font-extrabold tracking-wider text-zinc-100 uppercase mb-1">
           GALEGO BURG E PIZZARIA

@@ -1,0 +1,195 @@
+/* ============================================================================
+ * TEMA NATALINO MODULAR — GALEGO BURG E PIZZARIA
+ * Todas as regras são estritamente isoladas sob `.christmas-theme`.
+ * Quando `CHRISTMAS_THEME_ENABLED = false`, nenhuma regra abaixo é aplicada.
+ * ========================================================================== */
+
+.christmas-theme {
+  --christmas-gold: #f59e0b;
+  --christmas-gold-soft: #fde68a;
+  --christmas-crimson: #b91c1c;
+  --christmas-crimson-glow: rgba(185, 28, 28, 0.22);
+  --christmas-pine: #14532d;
+  --christmas-pine-glow: rgba(20, 83, 45, 0.24);
+}
+
+/* ----------------------------------------------------------------------------
+ * Efeitos de fundo (flocos de neve, estrelas e atmosfera natalina sutil)
+ * -------------------------------------------------------------------------- */
+.christmas-theme .christmas-effects {
+  contain: layout style paint;
+}
+
+.christmas-theme .christmas-snowflake {
+  position: absolute;
+  top: -16px;
+  border-radius: 9999px;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: christmas-snowfall var(--snow-duration, 15s) linear var(--snow-delay, 0s) infinite;
+}
+
+.christmas-theme .christmas-snowflake-dot {
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 240, 0.9) 0%,
+    rgba(253, 230, 138, 0.45) 60%,
+    transparent 100%
+  );
+  box-shadow: 0 0 6px rgba(254, 243, 199, 0.35);
+}
+
+.christmas-theme .christmas-snowflake-crystal {
+  color: rgba(255, 248, 232, 0.65);
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.25);
+}
+
+.christmas-theme .christmas-star {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: opacity, transform;
+  animation: christmas-twinkle var(--star-duration, 5s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+.christmas-theme .christmas-fairy-bulb {
+  will-change: opacity;
+  animation: christmas-bulb-glow var(--bulb-duration, 4.5s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+/* ----------------------------------------------------------------------------
+ * Detalhes sutis em cards, bordas e botões (preservando identidade original)
+ * -------------------------------------------------------------------------- */
+.christmas-theme .christmas-logo-ring {
+  box-shadow:
+    0 0 0 1px rgba(251, 191, 36, 0.28),
+    0 0 26px rgba(245, 158, 11, 0.2),
+    0 0 42px rgba(185, 28, 28, 0.14);
+}
+
+/* Mantém o gorro sincronizado com o leve zoom da logo ao passar o mouse no desktop */
+.christmas-theme .christmas-logo-hat-layer {
+  transform-origin: center center;
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.christmas-theme div:has(> .christmas-decoration):hover .christmas-logo-hat-layer {
+  transform: scale(1.05);
+}
+
+/* Brilho dourado muito suave no pequeno presente natalino (sem movimento exagerado) */
+.christmas-theme .christmas-gift-glow {
+  will-change: opacity;
+  animation: christmas-gift-shimmer 4.8s ease-in-out infinite;
+}
+
+.christmas-theme .christmas-card-99food {
+  box-shadow:
+    0 0 28px rgba(245, 158, 11, 0.26),
+    0 0 14px rgba(185, 28, 28, 0.16);
+}
+
+.christmas-theme .christmas-card-instagram {
+  border-color: rgba(251, 191, 36, 0.18);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(253, 230, 138, 0.08);
+}
+
+.christmas-theme .christmas-card-maps {
+  border-color: rgba(22, 101, 52, 0.35);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(253, 230, 138, 0.07);
+}
+
+.christmas-theme .christmas-card-review {
+  border-color: rgba(245, 158, 11, 0.24);
+  box-shadow:
+    0 4px 18px rgba(245, 158, 11, 0.08),
+    inset 0 1px 0 rgba(253, 230, 138, 0.12);
+}
+
+.christmas-theme .christmas-card-location {
+  border-color: rgba(245, 158, 11, 0.2);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    0 0 24px rgba(20, 83, 45, 0.12);
+}
+
+.christmas-theme .christmas-highlight-card {
+  border-color: rgba(251, 191, 36, 0.14);
+}
+
+/* ----------------------------------------------------------------------------
+ * Keyframes leves acelerados por GPU (apenas transform e opacity)
+ * -------------------------------------------------------------------------- */
+@keyframes christmas-snowfall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.42);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 52vh, 0);
+    opacity: var(--snow-opacity, 0.42);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.35);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.5), 104vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes christmas-twinkle {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes christmas-bulb-glow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes christmas-gift-shimmer {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * Acessibilidade: respeito integral a prefers-reduced-motion
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-theme .christmas-snowflake {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .christmas-theme .christmas-star,
+  .christmas-theme .christmas-fairy-bulb,
+  .christmas-theme .christmas-gift-glow {
+    animation: none !important;
+    opacity: 0.55 !important;
+    transform: none !important;
+  }
+}
